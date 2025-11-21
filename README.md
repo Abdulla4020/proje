@@ -1,2 +1,0 @@
-# sonnn-deneme
-# sonnn-deneme

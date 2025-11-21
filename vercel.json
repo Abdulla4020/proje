@@ -1,9 +1,0 @@
-{
-  "version": 2,
-  "builds": [
-    { "src": "nuri.html", "use": "@vercel/static" }
-  ],
-  "routes": [
-    { "src": "/(.*)", "dest": "/nuri.html" }
-  ]
-}

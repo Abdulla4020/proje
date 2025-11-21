@@ -1,0 +1,335 @@
+
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>NURİ RESTORAN MENÜ</title>
+<head>  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f7f8;
+      --card: #ffffff;
+      --text: #16181d;
+      --muted: #666c7a;
+      --accent: #b33a24;
+      --accent-soft: rgba(179, 58, 36, 0.08);
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 0 1.5rem 3rem;
+    }
+    header, main {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 3rem 0 2rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: 0.04em;
+    }
+    header p {
+      margin: 1rem auto 0;
+      max-width: 640px;
+      color: var(--muted);
+    }
+    .category-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      padding: 0;
+      list-style: none;
+    }
+    .category-nav button {
+      border: 1px solid #dcdfe4;
+      background: var(--card);
+      border-radius: 999px;
+      padding: 0.55rem 1.5rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s border, 0.2s color, 0.2s transform;
+    }
+    .category-nav button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .category-nav button:hover {
+      transform: translateY(-1px);
+    }
+    section.category {
+      margin-bottom: 3rem;
+    }
+    section.category h2 {
+      margin: 0 0 1.5rem;
+      font-size: 1.75rem;
+      letter-spacing: 0.02em;
+    }
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .item-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 1.2rem;
+      box-shadow: 0 15px 40px rgba(8, 15, 52, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .item-card figure {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #eceff4;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+    }
+    .item-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .item-name {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .item-desc {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.95rem;
+      min-height: 1.5em;
+    }
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+    .price {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    @media (max-width: 640px) {
+      body { padding: 0 1rem 2rem; }
+      .item-card { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nuri Restaurant Menü</h1>
+    <p>Masadaki QR kodunu tarayarak menümüzü dijital olarak inceleyin. Kategoriler arası hızlı geçiş için aşağıdaki filtreleri kullanabilirsiniz.</p>
+  </header>
+
+  <main>
+    <ul class="category-nav" id="categoryNav"></ul>
+    <div id="menuContent"></div>
+  </main>
+
+  <script>
+    const menuData = [
+      {
+        id: "sicaklar",
+        title: "Sıcaklar",
+        items: [
+          { name: "Kıyma Şiş", desc: "160 gr ızgara kıyma", price: "250₺" , image:"https://d17wu0fn6x6rgz.cloudfront.net/img/w/tarif/mgt/urfa_19_11zon.webp"},
+          { name: "Dana Kuşbaşı Şiş", desc: "160 gr dana kuşbaşı", price: "260₺" ,image:"https://cdn03.ciceksepeti.com/cicek/kcm95902740-1/XL/duz-krom-sis-ciger-kebap-sisi-kusbasi-sisi-10-adet-kcm95902740-1-c2822ca634b14b8ba0510fbd7cc9720e.jpg"},
+          { name: "Kuzu Kuşbaşı Şiş", desc: "160 gr kuzu kuşbaşı", price: "260₺",image:"https://www.cumhuriyetpark.net/upload/urunler/kuzu_sis_3.jpg" },
+          { name: "Ciğer Tabakta", price: "250₺",image:"https://d17wu0fn6x6rgz.cloudfront.net/img/w/tarif/mgt/ciger_sis_10_11zon.webp" },
+          { name: "Tavuk But", desc: "300 gr ızgara", price: "230₺",image:"https://tokatosmanpasabutikotel.com/image/cache/catalog/urun/urun/tavuk-sis-550x550.jpg" },
+          { name: "Tavuk Göğüs", desc: "300 gr ızgara", price: "230₺",image:"https://beskardeslerrestaurant.com/wp-content/uploads/2023/06/tavuk-sis.jpg" },
+          { name: "Tavuk Pirzola", price: "250₺",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLPJloNjtVMTwztcZGYrUuwvkVLdCL0_jdx9FolNJdNbbl0ntVaCYKj5FXLWtwHN1eEgs&usqp=CAU" },
+          { name: "Tavuk Kanat", price: "240₺" , image:"https://qrmenu.kupteperestoran.com/wp-content/uploads/2023/09/tavuk-kanat.jpg"},
+          { name: "Fıstıklı Beyti", price: "350₺",image:"https://www.yesilkapikebap.com/wp-content/uploads/2020/04/beyti.jpg" },
+          { name: "Et Prizola", price: "400₺",image:"https://bereketlahmacun.net/photo/menu_resimleri/kuzu-pirzola_6455d0f7562f9b5.jpg" },
+          { name: "Sarma Beyti", price: "350₺",image:"https://d17wu0fn6x6rgz.cloudfront.net/img/w/tarif/ogt/lokanta-usulu-beyti.webp" },
+          { name: "Kıyma Dürüm", price: "170₺",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAHOlt3ZL0NjTbRm4RNDpqPqihQZyjwOR83Q&s" },
+          { name: "Tavuk Dürüm", price: "150₺",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFMEbPo0qLqsN5e2F0IA6aLreYvEwEpoxgDlYABWd20k2BPfgck0Qrt7i2SorBt2X2sms&usqp=CAU" },
+          { name: "Tepsi Et", desc: "250 gr", price: "360₺",image:"https://imgrosetta.mynet.com.tr/file/15871259/15871259-1200x675.png" },
+          { name: "Ciğer Dürüm", price: "150₺",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEsI3OyKq_3FBaC4Hur9yfPmKfpKtyM8VUFdcFs-OYbGRcCXJswdTSkXJrJdDDiXOdBZc&usqp=CAU" },
+          { name: "Tavuk Beyti", price: "200₺" ,image:"https://www.gazetebirlik.com/cropImages/1280x/d/news/111332.jpg"},
+          { name: "Kuşbaşı Tava", price: "380₺" ,image:"https://kardeslerrestoran.com.tr/wp-content/uploads/2019/11/sactava.jpg"},
+          { name: "Kağıt Kebabı", desc: "250 gr", price: "350₺" ,image:"https://sabirgazetesicom.teimg.com/sabirgazetesi-com/uploads/2024/07/hatayin-meshur-kagit-kebabi-tarifi-mutfaginiza-lezzet-katin.jpg"},
+          { name: "Kuşbaşı Ciğer Karışık Şiş", price: "340₺",image:"https://d17wu0fn6x6rgz.cloudfront.net/img/w/tarif/mgt/ciger_sis_10_11zon.webp" },
+          { name: "Kuyruk Yağı", price: "150₺" ,image:"data:image/jpeg;base64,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"},
+          { name: "5 Adet Fındık Lahmacun", price: "200₺",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTADSNfzvGVPX61k9HAVGvanDcoMod9ys3zAw&s" },
+          { name: "Kıyma Ciğer Karışık Şiş", price: "340₺" ,image:"https://menu.kadimrestaurant.com.tr/data/products/336853794_tek_kisilik_karisik_kebap.jpeg"},
+          { name: "Tavuk Kuşbaşı Karışık Şiş", price: "300₺" ,image:"https://menu.kadimrestaurant.com.tr/data/products/336853794_tek_kisilik_karisik_kebap.jpeg"},
+          { name: "Kıyma Kuşbaşı Karışık Şiş", price: "340₺",image:"https://menu.kadimrestaurant.com.tr/data/products/336853794_tek_kisilik_karisik_kebap.jpeg" },
+          { name: "Kıyma Tavuk Karışık Şiş", price: "300₺" ,image:"https://menu.kadimrestaurant.com.tr/data/products/336853794_tek_kisilik_karisik_kebap.jpeg"},
+          { name: "Steak", price: "820₺",image:"https://i.nefisyemektarifleri.com/2023/02/24/steak-ne-demek-cesitleri-pisirme-teknikleri-5.jpg" },
+          { name: "Kuşbaşı Dürüm", price: "170₺",image:"https://durumcuisausta.com/wp-content/uploads/2024/05/44564774.webp" },
+          { name: "Patlıcan Kebabı", price: "360₺",image:"https://www.ardaninmutfagi.com/wp-content/uploads/2023/10/patlican-kebabi-2.jpg" },
+      
+          { name: "Kazbaşı", price: "550₺",image:"https://kazancilarkebap.com/wp-content/uploads/elementor/thumbs/Kazbasi-min-pxs7w0wbfzx4g4lu20ezyxmnr3mbg1gnnvqg42i4qw.jpg" },
+          { name: "Balık", price: "500₺",image:"https://i.lezzet.com.tr/images-800x600/10136f76-f123-47b8-b975-056fc18104ee-87e6eb62-373a-46c4-b3e5-fb374785bcad" },
+          { name: "Et Sote", desc: "250 gr", price: "380₺",image:"https://im.haberturk.com/l/2024/12/19/ver1734599608/3748241/jpg/1200x628" }
+        ]
+      },
+      {
+        id: "soguk-mezeler",
+        title: "Soğuk Mezeler",
+        items: [
+          { name: "Zeytinyağlı Humus", price: "160₺",image:"https://i.lezzet.com.tr/images-xxlarge-secondary/10-favori-humus-tarifi-ecec3373-5ac9-4889-91e2-2ff23f7a7b10.jpg" },
+          { name: "Tereyağlı Humus", price: "220₺",image:"https://lh3.googleusercontent.com/proxy/NBEV3yja52EUZ9MbY617AxXdS0YggE54XbRLcyd9BcE7Sv1DXw5i252z5rDsaF370sjp4NjvTKxQaTvBnw-HUul_hXS_JUtuapKmKKzFTcVfcmAQqehKFSGZmM_zu39zXcz1HmoHrfoz" },
+          { name: "Süzme Yoğurt", price: "140₺",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSebsyyYu467Bm2zq_x46J-9A9X4xtkyvk02Q&s" },
+          { name: "Patlıcan Yoğurtlama", price: "140₺",image:"https://lh4.googleusercontent.com/proxy/8SNmQkZ6B6-44ADPNAP38QxzTQGz33P0Gpa6vI6cZvBShYZYasXy2vAvnNB5S6GyTcleW4CuVI1dlbh7Iy48AcX6lPNcOJx67KFdKVso1Rb-x8gkmY5SDEEgYDfzKhd1hGUthQ" },
+          { name: "Biber Yoğurtlama", price: "140₺",image:"https://lh4.googleusercontent.com/proxy/fN74RhM8IQLKrdXvFycONVjno3474ako-HteRuxnqnHzkbQBd8dlnXl56a9Sj4zjiinpkEHx1LtXIv94ruZ-5XL6f6KDz_T6SUbGnvQtG3gHSjfE6fs_VTdhcFiU-_9ux2ebog" },
+          { name: "Zengin", price: "140₺",image:"https://lh3.googleusercontent.com/proxy/Y9N7_7e40HpGje8hTbtAO9O2PSdMaGG20j_3rt_A2eGdOP8wxonqyrxZnO7TZxHzFDL86GVcTsm_vJt03xuQgM6HZITvagT9grpf2arLQnjvBeVeO-DlNYsD_AlRrhwWnPuSFA" },
+          { name: "Cevizli Biber", price: "200₺" ,image:"https://image.hurimg.com/i/hurriyet/90/0x0/5e26b383d3806c1b8851211e.jpg"},
+          { name: "Haydari", price: "140₺" ,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMSacSgfpDkLewAOoyhbKKO9Kxyeiol0Xlv43UccspmZDkyEGH0VUviO1Prbzl9A2Npx8&usqp=CAU"},
+          { name: "Prenses", price: "140₺",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBqpnRJqkphTtGc04V6JakEAcbcA67ZFdPLQ&s" },
+          { name: "Tarator", price: "140₺" ,image:"https://i.tmgrup.com.tr/sfr/2025/09/22/havuc-tarator-1758544124907.jpg"},
+          { name: "Katı Cacık", price: "140₺",image:"https://www.ardaninmutfagi.com/wp-content/uploads/2019/05/kuru-cacik-6.jpg" },
+        
+          { name: "Rus Salatası", price: "140₺" , image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp4UXqvxgQl8ergpBvfGusF3P5AEEgoBrvfw&s" },
+          { name: "Kremalı Mantarlı Patates", price: "240₺",image:"https://d17wu0fn6x6rgz.cloudfront.net/img/w/tarif/ogt/mantar-soslu-patates-kizartma_16_11zon.webp" },
+          { name: "Zeytin Salatası", price: "140₺",image:"https://d17wu0fn6x6rgz.cloudfront.net/img/w/tarif/mgt/yesgil-zeytin-salatas.webp" },
+        
+          { name: "Ali Nazik", price: "250₺" ,image:"https://d17wu0fn6x6rgz.cloudfront.net/img/w/tarif/mgt/alinazik.webp"},
+          { name: "Çiğ Köfte", price: "280₺",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRW7Ei2Ya_mbY7tG5F6vL8-f3QgJHCsigqLW2LqlZJRhNAZ3XmGQ_2HOBkSdoM27LavolM&usqp=CAU" },
+          { name: "Küçük Order Tabağı", price: "210₺",image:"https://lh3.googleusercontent.com/proxy/ATBITv-Mp_bMJFj1UnZEQPmR5ICnqBZFyaw2MKV4hR3fScdX7omjfrHqL1hsw9m13fuNos7JlRCxJ39E-t2xYjdvm_fbaplqJn9qekrLep6Y3OtURtizunJPRwjEtWc1ERnl3OQ12Fr-" },
+          { name: "Büyük Order Tabağı", price: "300₺",image:"https://lh3.googleusercontent.com/proxy/ATBITv-Mp_bMJFj1UnZEQPmR5ICnqBZFyaw2MKV4hR3fScdX7omjfrHqL1hsw9m13fuNos7JlRCxJ39E-t2xYjdvm_fbaplqJn9qekrLep6Y3OtURtizunJPRwjEtWc1ERnl3OQ12Fr-" },
+          { name: "Mevsim Salata", price: "170₺",image:"https://www.bibakmissinkapinda.com/files/products/4acba9a9404ed0c948fbcf1ae9c39f32e9124a2a.png" },
+          { name: "Çoban Salata", price: "170₺",image:"https://i.lezzet.com.tr/images-xxlarge/coban-salatasi-tarifi-cec37fc1-f5b6-4152-bc70-95f4eaa5ce2c" },
+          { name: "Roka Salata", price: "170₺",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIJ4dO2sG27EBxDI080skkip-yrrzOYiVXSA&s" },
+          { name: "Peynir Tabağı", price: "200₺",image:"https://i.nefisyemektarifleri.com/2023/07/19/beyaz-peynir-nedir-besleyici-7-muhtesem-faydasi.jpg" },
+          { name: "Ezine Peynir", price: "260₺",image:"https://static.ticimax.cloud/9525/uploads/urunresimleri/buyuk/canakkale-olgunlastirilmis-inek-peynir-c23eb1.jpg" },
+          { name: "Kızartmalık Peynir", price: "260₺",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgqJLPhS1MVx8XXEaXMfXfhvdCY8tXrPdIfQ&s" },
+          { name: "Tereyağlı Sarımsak", price: "170₺",image:"https://menu.myqrcodemenu.com/files/products/ddf755b8-6ab5-4ce7-9b88-e082d857bddf58656d60-136a-497f-b56d-05d36842191c.jpg" },
+          { name: "Patates Cipsi", price: "150₺",image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2GOb4ZfZ7g-ZhbFfPm-uRRixplKRMnhDtY8KQXGojJTuDl5delHaerF6ua18MFr6K7pc&usqp=CAU" },
+          { name: "Meyve Tabağı", price: "150₺",image:"https://www.mardinbeyazsumygdoniarestoran.com/img/1679423956.jpg" },
+          { name: "Çorba", price: "120₺",image:"https://berraktursulari.com.tr/wp-content/uploads/2023/09/kozlenmis-biber-corbas%EF%BF%BD.png" },
+          { name: "Şam Oruğu", price: "120₺" , image:"https://www.hattena.com.tr/uploads/m_Yemekler/detay/hattena-oruk-860.png"},
+          { name: "Fırın Oruk", price: "500₺", image:"https://i.ytimg.com/vi/3rqcmwH9_dE/maxresdefault.jpg" }
+        ]
+      },
+      {
+        id: "icecekler",
+        title: "İçecekler",
+        items: [
+          { name: "Kapalı Ayran", price: "40₺", image:"https://images.migrosone.com/sanalmarket/product/11554039/11554039-47c394.jpg" },
+          { name: "Açık Ayran", price: "45₺",image:"https://bakkali.app/cdn/shop/collections/Ayran1-be64bf78.jpg?v=1713553558&width=1296" },
+          { name: "Kola", price: "65₺",image:"https://images.migrosone.com/sanalmarket/product/08010120/08010120_1-e0e4df-1650x1650.jpg" },
+          { name: "Şalgam (33 cl)", price: "50₺",image:"https://www.serfressh.com.tr/images/anasayfa.jpg" },
+          { name: "Şalgam (1 L)", price: "85₺" ,image :"https://iis-akakce.akamaized.net/p.x?https%3A%2F%2Fimage01%2Eidefix%2Ecom%2Fresize%2F500%2F500%2Fproduct%2F15070433%2Fkavaklidere%2Dacili%2Dsalgam%2Dsuyu%2D1%2Dlt%2Dpet%2Dx%2D3%2Dadet%2D68ecaf8aaa187%2Epng"},
+          { name: "Küçük Su", price: "15₺",image:"https://cdn.cimri.io/market/260x260/yildiz-05-lt-su-_1151963.jpg" },
+          { name: "Sade Soda", price: "25₺" ,image :"https://img.pzrmcdn.com/mnresize/716/716/asset/BPMSSD6/images/beypazarsadedoalmadensuyu200mlx6adet-1.jpeg"},
+          { name: "Pepsi (1 L)", price: "85₺",image:"https://images.migrosone.com/sanalmarket/product/08010800/8010800_2-ef83bf-1650x1650.jpg" },
+          { name: "Sürahi Ayran", price: "140₺",image:"https://www.ardaninmutfagi.com/wp-content/uploads/2018/05/ayran.jpg" },
+          { name: "Meyve Suyu", price: "65₺" ,image:"https://caddeparklounge.com/wp-content/uploads/2022/03/IMG_2554-5.jpg"},
+          { name: "Fanta", price: "65₺",image:"https://www.fiemfidoner.com.tr/image/cache/catalog/urun_resimleri/icecekler/fanta_kutu-1233x823.jpg" }
+        ]
+      },
+      {
+        id: "ickiler",
+        title: "İçkiler",
+        items: [
+          { name: "Double Rakı", price: "250₺" ,image:"https://pbs.twimg.com/profile_images/3292299749/e82f435189ab48bcd9c89b74a1461ab0_400x400.jpeg"},
+          { name: "Tek Rakı", price: "180₺",image:"https://pbs.twimg.com/profile_images/3292299749/e82f435189ab48bcd9c89b74a1461ab0_400x400.jpeg" },
+          { name: "Double Viski", price: "350₺" ,image:"https://www.vecernji.hr/media/img/72/1f/901781fc89c9ed89e970.jpeg"},
+          { name: "Tek Viski", price: "270₺",image:"https://www.vecernji.hr/media/img/72/1f/901781fc89c9ed89e970.jpeg" },
+          { name: "Double Votka", price: "290₺" ,image:"https://www.bozulurmu.com/wp-content/uploads/2019/07/Bardakta-Votka-lime-e1562931408666.jpg"},
+          { name: "Tek Votka", price: "200₺",image:"https://www.bozulurmu.com/wp-content/uploads/2019/07/Bardakta-Votka-lime-e1562931408666.jpg" },
+          { name: "Çerez", price: "200₺" ,image:"https://www.muskoshop.com/besli-karisik-cerez-kg-karisik-kuruyemisler-1574-88-O.jpg"},
+          { name: "Bira Tuborg Gold", price: "150₺",image:"https://www.bonjouralanya.com/wp-content/uploads/2025/03/Tuborg-Gold.jpg" },
+          { name: "Bira Efes", price: "150₺",image:"https://qr.tuwanamenu.com/resimler/datab/efes_malt.jpg" },
+          { name: "Bira Kırmızı Tuborg", price: "170₺",image:"https://mayorkampus.karekodmenu.net/upload/service/tuborg-kirmizi.jpg" },
+          { name: "Bomonti", price: "170₺",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Bomonti_Bira_Red_Ale.jpg/800px-Bomonti_Bira_Red_Ale.jpg" },
+          { name: "Carlsberg Bira", price: "150₺" ,image:"https://i0.wp.com/www.barokulu.com/wp-content/uploads/2020/12/carlsberg.jpg?ssl=1"},
+          { name: "Red Bull", price: "90₺",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/12oz_can_of_Red_Bull_energy_drink.png/250px-12oz_can_of_Red_Bull_energy_drink.png" },
+          { name: "Beylerbeyi Göbek 20 cl", price: "1100₺" ,image:"https://tandirhousecappadocia.com/images/resim/60/beyler-beyi-gobek-50-cl-mobil.jpg"},
+          { name: "Beylerbeyi Göbek 35 cl", price: "1325₺",image:"https://tandirhousecappadocia.com/images/resim/60/beyler-beyi-gobek-50-cl-mobil.jpg" },
+          { name: "Beylerbeyi Göbek 50 cl", price: "1835₺",image:"https://tandirhousecappadocia.com/images/resim/60/beyler-beyi-gobek-50-cl-mobil.jpg" },
+          { name: "Beylerbeyi Göbek 70 cl", price: "2375₺",image:"https://tandirhousecappadocia.com/images/resim/60/beyler-beyi-gobek-50-cl-mobil.jpg" },
+          { name: "Beylerbeyi Göbek 100 cl", price: "3045₺",image:"https://tandirhousecappadocia.com/images/resim/60/beyler-beyi-gobek-50-cl-mobil.jpg" },
+          { name: "Tekirdağ Altın Seri 20 cl", price: "950₺",image:"https://dogal.jp/cdn/shop/files/icktof002tekirdaggold1.png?v=1760671480&width=1500" },
+          { name: "Tekirdağ Altın Seri 35 cl", price: "1115₺",image:"https://dogal.jp/cdn/shop/files/icktof002tekirdaggold1.png?v=1760671480&width=1500" },
+          { name: "Tekirdağ Altın Seri 70 cl", price: "1925₺",image:"https://dogal.jp/cdn/shop/files/icktof002tekirdaggold1.png?v=1760671480&width=1500" },
+          { name: "Tekirdağ Altın Seri 100 cl", price: "2695₺",image:"https://dogal.jp/cdn/shop/files/icktof002tekirdaggold1.png?v=1760671480&width=1500" },
+          { name: "Yeni Rakı 20 cl", price: "800₺",image:"https://www.theliquorshop.com.sg/cdn/shop/files/wEtTkyyw67a808a7cd7d1_1739065511_700x700.jpg?v=1739065522" },
+          { name: "Yeni Rakı 35 cl", price: "875₺",image:"https://www.theliquorshop.com.sg/cdn/shop/files/wEtTkyyw67a808a7cd7d1_1739065511_700x700.jpg?v=1739065522" }, 
+          { name: "Yeni Rakı 50 cl", price: "1205₺",image:"https://www.theliquorshop.com.sg/cdn/shop/files/wEtTkyyw67a808a7cd7d1_1739065511_700x700.jpg?v=1739065522" }, 
+          { name: "Yeni Rakı 70 cl", price: "1533₺" ,image:"https://www.theliquorshop.com.sg/cdn/shop/files/wEtTkyyw67a808a7cd7d1_1739065511_700x700.jpg?v=1739065522" },
+          { name: "Yeni Rakı 100 cl", price: "1995₺",image:"https://www.theliquorshop.com.sg/cdn/shop/files/wEtTkyyw67a808a7cd7d1_1739065511_700x700.jpg?v=1739065522" }
+        ]
+      }
+    ];
+
+    const navEl = document.getElementById("categoryNav");
+    const contentEl = document.getElementById("menuContent");
+
+    menuData.forEach(({ id, title }) => {
+      const liBtn = document.createElement("li");
+      liBtn.innerHTML = `<button data-target="${id}">${title}</button>`;
+      navEl.appendChild(liBtn);
+    });
+
+    function buildSections() {
+      contentEl.innerHTML = menuData.map(category => `
+        <section class="category" id="${category.id}">
+          <h2>${category.title}</h2>
+          <div class="item-grid">
+            ${category.items.map(item => `
+              <article class="item-card">
+                <figure data-placeholder="${item.name}">
+                  ${item.image
+                    ? `<img src="${item.image}" alt="${item.name}" loading="lazy" />`
+                    : `<span>Görsel eklenecek</span>`}
+                </figure>
+                <div class="item-name">${item.name}</div>
+                <p class="item-desc">${item.desc ?? ""}</p>
+                <div class="item-footer">
+                  <span class="price">${item.price}</span>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function setActive(targetId) {
+      document.querySelectorAll(".category-nav button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === targetId);
+      });
+    }
+
+    navEl.addEventListener("click", e => {
+      if (e.target.matches("button[data-target]")) {
+        const id = e.target.dataset.target;
+        setActive(id);
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    buildSections();
+    setActive(menuData[0].id);
+  </script>
+</body>
+</html>
